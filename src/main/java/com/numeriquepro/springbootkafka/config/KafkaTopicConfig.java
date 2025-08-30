@@ -1,0 +1,24 @@
+package com.numeriquepro.springbootkafka.config;
+
+import org.apache.kafka.clients.admin.NewTopic;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.kafka.config.TopicBuilder;
+
+@Configuration
+public class KafkaTopicConfig {
+
+    @Bean
+    public NewTopic numeriqueproTopic() {
+        return TopicBuilder.name("numeriquepro_topic")
+                .partitions(3)
+                .build();
+    }
+
+    @Bean
+    public NewTopic numeriqueproJsonTopic() {
+        return TopicBuilder.name("numeriquepro_jsontopic")
+                .partitions(3)
+                .build();
+    }
+}
